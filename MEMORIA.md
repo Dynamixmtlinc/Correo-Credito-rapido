@@ -30,7 +30,16 @@ Excepción al stack estándar: **este proyecto va sobre Azure, no Railway**.
   (intranet CSDM, solo alcanzable desde el servidor).
 - **Data layer cliente**: TanStack Query + TanStack Table; formularios con react-hook-form + zod.
 
-## Estado actual (2026-10-08)
+## Estado actual (2026-10-23)
+
+**Se quita el visor del certificat de la página del proveedor (usuario, 2026-10-23).**
+`/facture/{n°}` vuelve a mostrar solo los 7 campos + el formulario de respuesta. Se borró
+también la ruta pública `api/facture/[numero]/certificat` (si no, el PDF seguía accesible
+por URL) y el helper `whereCertificat()`. El PDF sigue guardado en la BD y visible en el admin.
+`next build` + `tsc --noEmit` en verde. ⚠️ **Pendiente de commit y despliegue** (ver
+Lecciones: "verificado sobre el build" ≠ "desplegado").
+
+## Estado anterior (2026-10-08)
 
 **Ingesta abierta a todo `@csdm.qc.ca` + el proveedor ve el certificat en PDF.**
 - **Remitentes**: se procesa cualquier `@csdm.qc.ca` (dominio exacto) cuyo asunto empiece por
@@ -259,14 +268,10 @@ paso, costos ~$133 CAD/mes), `.azure/provision.sh`.
     propio idioma, el modelo de datos no se toca.
   - ⚠️ **La chaîne d'approbation no desaparece del sistema**, solo del ojo del proveedor:
     sigue viva en el modelo, en la ingesta y en la vista de admin.
-  - ⚠️ **Excepción decidida el 2026-10-08: el PDF del certificat se muestra TAL CUAL** en
-    la página (visor + «Ouvrir le PDF»), y el PDF **sí trae** la chaîne d'approbation,
-    indice comptable, etc. El usuario lo decidió sabiendo que contradice el recorte del
-    2026-09-03. Solo se sirve el documento `Certificat*.pdf` de la ingesta
-    (`whereCertificat()` en `db-storage.ts`), nunca otros documentos subidos en la app.
-  - ⚠️ El PDF se guarda **una sola vez** (el de la primera ingesta): si se reenvía el
-    certificat con cambios, la factura se actualiza pero el PDF que ve el proveedor es el
-    viejo.
+  - **El proveedor NO ve el PDF del certificat** (usuario, 2026-10-23). Hubo una excepción
+    del 2026-10-08 al 2026-10-23 (visor + «Ouvrir le PDF» + ruta pública
+    `api/facture/[numero]/certificat`); se **revirtió entera**, ruta incluida. Si vuelve a
+    pedirse, está en el commit `8c904ff`. Recordar que el PDF trae la chaîne d'approbation.
 - **El certificat trae un «ID» nuevo, distinto del n° de factura (cliente, 2026-09-08).**
   La plantilla nueva imprime al final una línea `ID: <valor>` y **ese** es el dato que el
   cliente quiere ver en el correo, con la etiqueta **`ID Facture`** — para que nadie lo

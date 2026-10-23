@@ -959,3 +959,13 @@ sino **dos**, conviviendo, y el parser es posicional y frágil.
 - **Solución:** ruta pública `api/facture/[numero]/certificat` (inline, `no-store`, solo
   `Certificat*.pdf`) + bloque con iframe y enlace «Ouvrir le PDF». Las 32 facturas de la BD
   tienen su `CertificatCR.pdf`. Verificado sobre el build local, solo GET.
+
+## Objetivo 10 (2026-10-23) — Quitar el visor del certificat de la página del proveedor
+
+- **Rol:** ingeniero full-stack (Next.js). **Información: 100 %** (cambio acotado y reversible).
+- **Pedido del usuario:** dejar de mostrar en `/facture/{n°}` el certificat que llega por correo.
+- **Decisión técnica:** no basta con esconder el visor; la ruta pública
+  `api/facture/[numero]/certificat` seguiría sirviendo el PDF sin sesión. Se borran el
+  componente `Certificat`, la ruta y `whereCertificat()` (sin otros usos). El PDF sigue en la
+  BD (`Documento`) y en el admin. Reversible desde el commit `8c904ff`.
+- **Verificación:** `next build` (la ruta ya no aparece en el listado) + `tsc --noEmit` en verde.
