@@ -21,6 +21,9 @@ Excepción al stack estándar: **este proyecto va sobre Azure, no Railway**.
   Flexible Server que en la práctica no se usa. Verificado en los app settings el 2026-07-19.
 - **Auth**: **NextAuth v5 beta** con provider **Microsoft Entra ID** (no JWT propio `jose`).
   Estrategia `jwt`, **sin PrismaAdapter** (ver Lecciones).
+- **URL de producción**: `https://cr-dynamixmtl.azurewebsites.net` (la de `.env`/NextAuth
+  `app-approbations-factures…` no responde). Para `az`, pasar
+  `--subscription 0ca5a006-cb68-4486-9544-9a291b3b9943` (Dynamixmtl): no es la default.
 - **Deploy**: Azure App Service Linux `cr-dynamixmtl`, en el resource group **`rg-creditrapide`**
   (recurso **reutilizado de otro proyecto**, "Credit Rapide" — no existe
   `rg-approbations-factures` pese a lo que dice la guía). CI en GitHub Actions con **OIDC**
@@ -36,8 +39,8 @@ Excepción al stack estándar: **este proyecto va sobre Azure, no Railway**.
 `/facture/{n°}` vuelve a mostrar solo los 7 campos + el formulario de respuesta. Se borró
 también la ruta pública `api/facture/[numero]/certificat` (si no, el PDF seguía accesible
 por URL) y el helper `whereCertificat()`. El PDF sigue guardado en la BD y visible en el admin.
-`next build` + `tsc --noEmit` en verde. ⚠️ **Pendiente de commit y despliegue** (ver
-Lecciones: "verificado sobre el build" ≠ "desplegado").
+**Desplegado** (commit `dc8712b`, CI verde 2026-10-23) y verificado en producción: VJA y
+MJC muestran los campos + «J'accepte»/«Je conteste» sin visor, y la ruta del PDF da 404.
 
 ## Estado anterior (2026-10-08)
 
