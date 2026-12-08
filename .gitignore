@@ -42,3 +42,13 @@ deploy.zip
 # Generated
 tsconfig.tsbuildinfo
 *.png
+
+# --- seguridad (agregado por respaldo) ---
+.turbo/
+.env.*
+!.env.example
+*.local
+.railway-secrets.local
+dev.db
+*.zip
+*.tsbuildinfo
